@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>LYCUSPAY - Top Up Mobile Legends</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="LOGO.png" type="image/x-icon">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-bold">LYCUS</span><span class="logo-green">PAY</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <div class="nav-actions">
+                    <button class="nav-btn">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Cek Region</span>
+                    </button>
+                    <button class="nav-btn">
+                        <i class="fas fa-receipt"></i>
+                        <span>Cek Transaksi</span>
+                    </button>
+                </div>
+                <div class="nav-search">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="Cari game favoritmu..." class="search-input">
+                </div>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Top Up Section -->
+        <section class="topup-section">
+            <div class="topup-container">
+                <!-- Breadcrumb -->
+                <div class="breadcrumb">
+                    <a href="/index.html">Beranda</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <a href="/index.html">Game</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Mobile Legends</span>
+                </div>
+
+                <div class="topup-layout">
+                    <!-- Sidebar Kiri - Info Game -->
+                    <aside class="game-info">
+                        <div class="game-info-card">
+                            <div class="game-banner">
+                                <img src="https://uniplay.id/cdn/dd3ccb84374a3f9225f0515c31ac6910-large.avif" alt="Mobile Legends" class="game-icon">
+                                <div class="game-badge">POPULER</div>
+                            </div>
+                            <h2 class="game-title">Mobile Legends: <span>Bang Bang</span></h2>
+                            <p class="game-desc">
+                                Game MOBA 5v5 terpopuler di Asia Tenggara. Top up diamond untuk membeli hero, skin, dan item eksklusif lainnya.
+                            </p>
+                            <div class="game-stats">
+                                <div class="stat">
+                                    <i class="fas fa-users"></i>
+                                    <span>100M+ Downloads</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.5 Rating</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Instant Delivery</span>
+                                </div>
+                            </div>
+
+                            </a>
+                        </div>
+                    </aside>
+
+                    <!-- Area Tengah - Form Top Up -->
+                    <div class="topup-form-container">
+                        <div class="form-card">
+                            <!-- Header Game -->
+                            <div class="form-header">
+                                <div class="header-left">
+                                    <img src="https://uniplay.id/cdn/dd3ccb84374a3f9225f0515c31ac6910-large.avif" alt="MLBB" class="header-icon">
+                                    <div>
+                                        <h1>Mobile Legends</h1>
+                                        <p>Top Up Diamonds & Bundle</p>
+                                    </div>
+                                </div>
+                                <div class="store-buttons">
+                                    <button class="store-btn apple">
+                                        <i class="fab fa-apple"></i>
+                                        <span>App Store</span>
+                                    </button>
+                                    <button class="store-btn google">
+                                        <i class="fab fa-google-play"></i>
+                                        <span>Google Play</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 1: Informasi Akun -->
+                            <div class="form-step">
+                                <div class="step-header">
+                                    <div class="step-number">1</div>
+                                    <h3>Informasi Akun</h3>
+                                    <div class="step-line"></div>
+                                </div>
+                                <div class="input-group-row">
+                                    <div class="input-field">
+                                        <label>
+                                            <i class="fas fa-user"></i>
+                                            User ID
+                                        </label>
+                                        <input type="text" placeholder="(contoh: 12345678)" id="userId">
+                                    </div>
+                                    <div class="input-field">
+                                        <label>
+                                            <i class="fas fa-server"></i>
+                                            Server ID
+                                        </label>
+                                        <input type="text" placeholder="(contoh: 9876)" id="serverId">
+                                    </div>
+                                    <button class="check-account-btn" id="checkAccountBtn">
+                                        <i class="fas fa-search"></i>
+                                        Cek Akun
+                                    </button>
+                                </div>
+                                <div class="account-result" id="accountResult" style="display: none;">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span id="accountName">-</span>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Pilih Nominal -->
+                            <div class="form-step">
+                                <div class="step-header">
+                                    <div class="step-number">2</div>
+                                    <h3>Pilih Nominal Diamond</h3>
+                                    <div class="step-line"></div>
+                                </div>
+                                <div class="nominal-grid">
+                                    <div class="nominal-card" data-diamonds="86" data-price="12000">
+                                        <div class="nominal-value">86 Diamonds</div>
+                                        <div class="nominal-price">Rp 12.000</div>
+                                        <div class="nominal-badge">Hemat</div>
+                                    </div>
+                                    <div class="nominal-card active" data-diamonds="172" data-price="22000">
+                                        <div class="nominal-value">172 Diamonds</div>
+                                        <div class="nominal-price">Rp 22.000</div>
+                                        <div class="nominal-badge best">Best Deal</div>
+                                    </div>
+                                    <div class="nominal-card" data-diamonds="257" data-price="32000">
+                                        <div class="nominal-value">257 Diamonds</div>
+                                        <div class="nominal-price">Rp 32.000</div>
+                                        <div class="nominal-badge">Populer</div>
+                                    </div>
+                                    <div class="nominal-card" data-diamonds="344" data-price="43000">
+                                        <div class="nominal-value">344 Diamonds</div>
+                                        <div class="nominal-price">Rp 43.000</div>
+                                    </div>
+                                    <div class="nominal-card" data-diamonds="516" data-price="65000">
+                                        <div class="nominal-value">516 Diamonds</div>
+                                        <div class="nominal-price">Rp 65.000</div>
+                                    </div>
+                                    <div class="nominal-card" data-diamonds="1072" data-price="130000">
+                                        <div class="nominal-value">1.072 Diamonds</div>
+                                        <div class="nominal-price">Rp 130.000</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Metode Pembayaran -->
+                            <div class="form-step">
+                                <div class="step-header">
+                                    <div class="step-number">3</div>
+                                    <h3>Metode Pembayaran</h3>
+                                    <div class="step-line"></div>
+                                </div>
+                                <div class="payment-methods">
+                                    <div class="payment-card active">
+                                        <i class="fas fa-qrcode"></i>
+                                        <span>QRIS</span>
+                                    </div>
+                                    <div class="payment-card">
+                                        <i class="fas fa-university"></i>
+                                        <span>Bank Transfer</span>
+                                    </div>
+                                    <div class="payment-card">
+                                        <i class="fas fa-wallet"></i>
+                                        <span>E-Wallet</span>
+                                    </div>
+                                    <div class="payment-card">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        <span>Pulsa</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Ringkasan & Tombol Bayar -->
+                            <div class="order-summary">
+                                <div class="summary-row">
+                                    <span>Diamonds</span>
+                                    <span id="summaryDiamonds">172</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Total Harga</span>
+                                    <span class="total-price" id="totalPrice">Rp 22.000</span>
+                                </div>
+                                <button class="pay-btn" id="payBtn">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Bayar Sekarang
+                                </button>
+                                <p class="secure-note">
+                                    <i class="fas fa-shield-alt"></i>
+                                    Transaksi aman dan terenkripsi
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Kanan - Bantuan -->
+                    <aside class="help-sidebar">
+                        <div class="help-card">
+                            <div class="help-header">
+                                <i class="fas fa-headset"></i>
+                                <h3>Butuh Bantuan?</h3>
+                            </div>
+                            <p>Tim support kami siap membantu 24/7</p>
+                            <button class="help-btn">
+                                <i class="fas fa-comment-dots"></i>
+                                Live Chat
+                            </button>
+                            <div class="divider"></div>
+                            <div class="faq-item">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Cara cek User ID?</span>
+                            </div>
+                            <div class="faq-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Berapa lama proses top up?</span>
+                            </div>
+                            <div class="faq-item">
+                                <i class="fas fa-undo-alt"></i>
+                                <span>Kebijakan refund</span>
+                            </div>
+                        </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- WhatsApp Button -->
+    <a href="#" class="wa-float">
+        <i class="fab fa-whatsapp wa-icon"></i>
+        <span class="wa-text">Hi! Ada yang bisa kami bantu?</span>
+    </a>
+
+    <script src="/script.js"></script>
+</body>
+</html>

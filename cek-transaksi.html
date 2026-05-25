@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>LYCUSPAY - Cek Transaksi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="LOGO.png" type="image/x-icon">
+    <style>
+        /* ========== TRANSACTION PAGE STYLES ========== */
+        .transaction-page {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--gray-500);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--green-primary);
+        }
+
+        .breadcrumb i {
+            font-size: 0.7rem;
+        }
+
+        .breadcrumb span {
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        /* Header Card */
+        .transaction-header {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+            border-radius: 24px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .transaction-header i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .transaction-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .transaction-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Search Box */
+        .search-box {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 40px;
+        }
+
+        .search-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-title i {
+            color: var(--green-primary);
+        }
+
+        .search-form {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .search-input-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .search-input-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            margin-bottom: 6px;
+        }
+
+        .search-input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 16px;
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .search-input-group input:focus {
+            outline: none;
+            border-color: var(--green-primary);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            align-self: flex-end;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3);
+        }
+
+        /* Result Card */
+        .result-card {
+            background: var(--white);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            display: none;
+        }
+
+        .result-card.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-header {
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+            padding: 20px 28px;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .result-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .result-status.success {
+            background: #e8f5e9;
+            color: var(--green-dark);
+        }
+
+        .result-status.pending {
+            background: #fff3e0;
+            color: #ff9800;
+        }
+
+        .result-status.failed {
+            background: #ffebee;
+            color: #f44336;
+        }
+
+        .result-body {
+            padding: 28px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-100);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .info-label {
+            color: var(--gray-500);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: var(--gray-800);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .info-value.price {
+            color: var(--green-primary);
+            font-size: 1rem;
+        }
+
+        .detail-row {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .detail-title {
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.8rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 32px;
+            background: var(--white);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--gray-300);
+            margin-bottom: 16px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--gray-400);
+            font-size: 0.85rem;
+        }
+
+        /* Help Section */
+        .help-section {
+            margin-top: 40px;
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .help-section i {
+            font-size: 2rem;
+            color: var(--green-primary);
+            margin-bottom: 12px;
+        }
+
+        .help-section h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 8px;
+        }
+
+        .help-section p {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-bottom: 16px;
+        }
+
+        .help-btn {
+            background: transparent;
+            border: 2px solid var(--green-primary);
+            color: var(--green-primary);
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .help-btn:hover {
+            background: var(--green-primary);
+            color: white;
+        }
+
+        /* Loading State */
+        .loading-state {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .loading-state.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--gray-200);
+            border-top-color: var(--green-primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .transaction-page {
+                padding: 16px;
+            }
+
+            .transaction-header {
+                padding: 28px 20px;
+            }
+
+            .transaction-header h1 {
+                font-size: 1.4rem;
+            }
+
+            .search-box {
+                padding: 24px 20px;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .result-header {
+                padding: 16px 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .result-body {
+                padding: 20px;
+            }
+
+            .info-row {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .breadcrumb {
+                font-size: 0.7rem;
+            }
+
+            .transaction-header {
+                padding: 24px 16px;
+            }
+
+            .transaction-header i {
+                font-size: 2rem;
+            }
+
+            .transaction-header h1 {
+                font-size: 1.2rem;
+            }
+
+            .search-title {
+                font-size: 1rem;
+            }
+
+            .result-status {
+                font-size: 0.7rem;
+                padding: 4px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/" style="text-decoration: none;">
+                    <span class="logo-bold">LYCUS</span><span class="logo-green">PAY</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <div class="nav-actions">
+                    <button class="nav-btn" id="cekRegionBtn">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Cek Region</span>
+                    </button>
+                    <button class="nav-btn active" id="cekTransaksiBtn">
+                        <i class="fas fa-receipt"></i>
+                        <span>Cek Transaksi</span>
+                    </button>
+                </div>
+                <div class="nav-search">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="Cari game favoritmu..." class="search-input">
+                </div>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="transaction-page">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="/">Beranda</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Cek Transaksi</span>
+            </div>
+
+            <!-- Header -->
+            <div class="transaction-header">
+                <i class="fas fa-receipt"></i>
+                <h1>Cek Status Transaksi</h1>
+                <p>Masukkan kode transaksi atau email Anda untuk melihat detail pesanan</p>
+            </div>
+
+            <!-- Search Box -->
+            <div class="search-box">
+                <div class="search-title">
+                    <i class="fas fa-search"></i>
+                    <span>Cari Transaksi</span>
+                </div>
+                <div class="search-form">
+                    <div class="search-input-group">
+                        <label>Kode Transaksi / Order ID</label>
+                        <input type="text" id="orderId" placeholder="Contoh: LYC-1234567890">
+                    </div>
+                    <div class="search-input-group">
+                        <label>Email (opsional)</label>
+                        <input type="email" id="email" placeholder="email@example.com">
+                    </div>
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                        <span>Cek Transaksi</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-state" id="loadingState">
+                <div class="spinner"></div>
+                <p>Sedang mencari data transaksi...</p>
+            </div>
+
+            <!-- Result Card -->
+            <div class="result-card" id="resultCard">
+                <div class="result-header">
+                    <div class="result-status success" id="statusBadge">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Sukses</span>
+                    </div>
+                    <div class="result-order-id" id="orderIdDisplay">
+                        <i class="fas fa-hashtag"></i>
+                        <span>LYC-1234567890</span>
+                    </div>
+                </div>
+                <div class="result-body">
+                    <div class="info-row">
+                        <span class="info-label">Tanggal Transaksi</span>
+                        <span class="info-value" id="transactionDate">25 Mei 2026, 14:30 WIB</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Game</span>
+                        <span class="info-value" id="gameName">Mobile Legends: Bang Bang</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">User ID / Server</span>
+                        <span class="info-value" id="userServer">12345678 (1234)</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Nickname</span>
+                        <span class="info-value" id="nickname">RRQ • Kairi</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Item / Produk</span>
+                        <span class="info-value" id="product">172 Diamonds</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Metode Pembayaran</span>
+                        <span class="info-value" id="paymentMethod">QRIS</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Total Pembayaran</span>
+                        <span class="info-value price" id="totalPrice">Rp 22.000</span>
+                    </div>
+                    
+                    <div class="detail-row" id="detailRow">
+                        <div class="detail-title">Detail Pesanan</div>
+                        <div class="detail-item">
+                            <span>Subtotal</span>
+                            <span id="subtotal">Rp 22.000</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Biaya Admin</span>
+                            <span id="adminFee">Rp 0</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Diskon</span>
+                            <span id="discount" class="discount">-Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-receipt"></i>
+                <h3>Belum ada transaksi</h3>
+                <p>Silakan masukkan kode transaksi Anda di atas</p>
+            </div>
+
+            <!-- Help Section -->
+            <div class="help-section">
+                <i class="fas fa-headset"></i>
+                <h3>Butuh Bantuan?</h3>
+                <p>Jika mengalami kendala dalam pengecekan transaksi, silakan hubungi customer support kami</p>
+                <button class="help-btn" id="helpBtn">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Hubungi CS</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- WhatsApp Button -->
+    <a href="#" class="wa-float">
+        <i class="fab fa-whatsapp wa-icon"></i>
+        <span class="wa-text">Hi!, Saya ada kendala nih</span>
+    </a>
+
+    <script>
+        // ========== DOM Elements ==========
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const searchBtn = document.getElementById('searchBtn');
+        const orderIdInput = document.getElementById('orderId');
+        const emailInput = document.getElementById('email');
+        const resultCard = document.getElementById('resultCard');
+        const emptyState = document.getElementById('emptyState');
+        const loadingState = document.getElementById('loadingState');
+        const helpBtn = document.getElementById('helpBtn');
+        const cekRegionBtn = document.getElementById('cekRegionBtn');
+        const cekTransaksiBtn = document.getElementById('cekTransaksiBtn');
+
+        // ========== Navbar Scroll Effect ==========
+        function handleNavbarScroll() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+        window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+
+        // ========== Mobile Menu Toggle ==========
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', function(e) {
+                e.stopPropagation();
+                navMenu.classList.toggle('active');
+                const lines = this.querySelectorAll('.hamburger-line');
+                if (navMenu.classList.contains('active')) {
+                    lines[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                    lines[1].style.opacity = '0';
+                    lines[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+                } else {
+                    lines[0].style.transform = 'none';
+                    lines[1].style.opacity = '1';
+                    lines[2].style.transform = 'none';
+                }
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!navMenu.contains(e.target) && !hamburger.contains(e.target) && navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    const lines = hamburger.querySelectorAll('.hamburger-line');
+                    lines[0].style.transform = 'none';
+                    lines[1].style.opacity = '1';
+                    lines[2].style.transform = 'none';
+                }
+            });
+        }
+
+        // ========== Sample Transaction Data ==========
+        const sampleTransactions = {
+            'LYC-1234567890': {
+                orderId: 'LYC-1234567890',
+                status: 'success',
+                date: '25 Mei 2026, 14:30 WIB',
+                game: 'Mobile Legends: Bang Bang',
+                userId: '12345678',
+                serverId: '1234',
+                nickname: 'RRQ • Kairi',
+                product: '172 Diamonds',
+                paymentMethod: 'QRIS',
+                totalPrice: 22000,
+                subtotal: 22000,
+                adminFee: 0,
+                discount: 0
+            },
+            'LYC-9876543210': {
+                orderId: 'LYC-9876543210',
+                status: 'pending',
+                date: '25 Mei 2026, 10:15 WIB',
+                game: 'Free Fire',
+                userId: '987654321',
+                serverId: '-',
+                nickname: 'ProPlayer99',
+                product: '100 Diamonds',
+                paymentMethod: 'Bank Transfer',
+                totalPrice: 15000,
+                subtotal: 15000,
+                adminFee: 0,
+                discount: 0
+            },
+            'LYC-5555555555': {
+                orderId: 'LYC-5555555555',
+                status: 'failed',
+                date: '24 Mei 2026, 20:45 WIB',
+                game: 'Roblox',
+                userId: 'roxy123',
+                serverId: '-',
+                nickname: 'RoxyGaming',
+                product: '800 Robux',
+                paymentMethod: 'OVO',
+                totalPrice: 185000,
+                subtotal: 185000,
+                adminFee: 0,
+                discount: 0
+            }
+        };
+
+// ========== SEARCH TRANSACTION WITH BACKEND ==========
+async function searchTransaction() {
+    const orderId = orderIdInput.value.trim();
+    const email = emailInput.value.trim();
+    
+    if (!orderId) {
+        alert('Masukkan kode transaksi terlebih dahulu');
+        return;
+    }
+    
+    // Show loading
+    resultCard.classList.remove('active');
+    emptyState.style.display = 'none';
+    loadingState.classList.add('active');
+    
+    try {
+        // Panggil API backend Anda
+        const response = await fetch('/api/cek-transaksi', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                order_id: orderId,
+                email: email
+            })
+        });
+        
+        const data = await response.json();
+        
+        loadingState.classList.remove('active');
+        
+        if (data.success && data.transaction) {
+            displayTransaction(data.transaction);
+            resultCard.classList.add('active');
+            emptyState.style.display = 'none';
+        } else {
+            resultCard.classList.remove('active');
+            emptyState.style.display = 'block';
+        }
+    } catch (error) {
+        loadingState.classList.remove('active');
+        alert('Gagal menghubungi server. Silakan coba lagi.');
+        console.error('Error:', error);
+    }
+}
+
+        // ========== Display Transaction Data ==========
+        function displayTransaction(data) {
+            // Update status badge
+            const statusBadge = document.getElementById('statusBadge');
+            const statusClass = data.status === 'success' ? 'success' : (data.status === 'pending' ? 'pending' : 'failed');
+            const statusIcon = data.status === 'success' ? 'fa-check-circle' : (data.status === 'pending' ? 'fa-clock' : 'fa-times-circle');
+            const statusText = data.status === 'success' ? 'Sukses' : (data.status === 'pending' ? 'Pending' : 'Gagal');
+            
+            statusBadge.className = `result-status ${statusClass}`;
+            statusBadge.innerHTML = `<i class="fas ${statusIcon}"></i><span>${statusText}</span>`;
+            
+            // Update order ID
+            document.getElementById('orderIdDisplay').innerHTML = `<i class="fas fa-hashtag"></i><span>${data.orderId}</span>`;
+            
+            // Update info
+            document.getElementById('transactionDate').textContent = data.date;
+            document.getElementById('gameName').textContent = data.game;
+            document.getElementById('userServer').textContent = `${data.userId} (${data.serverId})`;
+            document.getElementById('nickname').textContent = data.nickname;
+            document.getElementById('product').textContent = data.product;
+            document.getElementById('paymentMethod').textContent = data.paymentMethod;
+            document.getElementById('totalPrice').textContent = `Rp ${data.totalPrice.toLocaleString()}`;
+            document.getElementById('subtotal').textContent = `Rp ${data.subtotal.toLocaleString()}`;
+            document.getElementById('adminFee').textContent = `Rp ${data.adminFee.toLocaleString()}`;
+            
+            // Discount display
+            const discountEl = document.getElementById('discount');
+            if (data.discount > 0) {
+                discountEl.textContent = `-Rp ${data.discount.toLocaleString()}`;
+                discountEl.style.color = '#22c55e';
+            } else {
+                discountEl.textContent = `Rp ${data.discount.toLocaleString()}`;
+                discountEl.style.color = 'var(--gray-600)';
+            }
+        }
+
+        // ========== Event Listeners ==========
+        if (searchBtn) {
+            searchBtn.addEventListener('click', searchTransaction);
+        }
+        
+        // Enter key search
+        if (orderIdInput) {
+            orderIdInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchTransaction();
+                }
+            });
+        }
+        
+        // Help button
+        if (helpBtn) {
+            helpBtn.addEventListener('click', function() {
+                window.location.href = 'https://wa.me/6282123635539?text=Halo%20LYCUSPAY%2C%20saya%20membutuhkan%20bantuan%20untuk%20cek%20transaksi';
+            });
+        }
+        
+        // Cek Region button
+        if (cekRegionBtn) {
+            cekRegionBtn.addEventListener('click', function() {
+                alert('Fitur Cek Region akan segera hadir!');
+            });
+        }
+        
+        // Cek Transaksi button (reload page or scroll)
+        if (cekTransaksiBtn) {
+            cekTransaksiBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+        
+        // Initialize empty state
+        emptyState.style.display = 'block';
+        resultCard.classList.remove('active');
+        
+        // Navbar scroll init
+        handleNavbarScroll();
+    </script>
+</body>
+</html>
